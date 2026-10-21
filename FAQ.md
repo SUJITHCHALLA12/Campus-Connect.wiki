@@ -9,8 +9,8 @@ No. v1 messages are plaintext over the air. Per-conversation encryption (ECDH + 
 **How far apart can the phones be?**
 Classic BLE range, roughly 10–30 m. There is no mesh relaying yet.
 
-**Why is there a 1 MB file cap?**
-BLE throughput is low — each frame is a separate GATT write — so bigger files are refused on the sender side before any byte goes over the air.
+**Why does BLE only carry small files?**
+BLE throughput is low — each frame is a separate GATT write — so BLE transfers are capped at 1 MB. Larger files go over Nearby Connections / Wi-Fi Direct first instead, with BLE as the fallback for small files.
 
 **Why did updating once wipe my chats?**
 The first stably-signed build had a different signature from the old debug-signed builds, so Android required one uninstall + reinstall. Every build after that updates in place and keeps your data.
