@@ -83,7 +83,7 @@ The sender queries the real ATT limit after connect and sizes chunks as `limit �
 
 On receiving `msg`, the receiver stores it and replies `ack`. On receiving `groupMsg`, the receiver creates the group locally if it has never seen the id (from `gname` + `members`), stores the message, and replies `ack`.
 
-File transfers: each `fileChunk` packet is itself split into frames by the codec. The receiver collects chunks per transfer id; on `fileEnd` it verifies every chunk arrived and the total byte count matches `fileSize`, saves the file under the app documents `received/` folder, stores one file message (kind `voice` when the mime type is `audio/*`), and replies `ack` with the transfer id. Incomplete or corrupt transfers are dropped. Files are capped at **1 MB** — bigger files are refused on the sender side before any byte goes over the air.
+File transfers: each `fileChunk` packet is itself split into frames by the codec. The receiver collects chunks per transfer id; on `fileEnd` it verifies every chunk arrived and the total byte count matches `fileSize`, saves the file under the app documents `received/` folder, stores one file message (kind `voice` when the mime type is `audio/*`), and replies `ack` with the transfer id. Incomplete or corrupt transfers are dropped. On the BLE path, files are capped at **1 MB** — larger files go over Nearby Connections / Wi-Fi Direct first, and are only refused on the sender side when no fast path is available.
 
 ## Security status (v1)
 
