@@ -15,7 +15,7 @@
 
 ## Files and voice
 
-- Image + file buttons in the composer; files up to **1 MB** travel over the same BLE link as chunked `fileStart` / `fileChunk` / `fileEnd` packets
+- Image + file buttons in the composer; larger files go over Nearby Connections / Wi-Fi Direct first, with BLE as the fallback for small files (chunked `fileStart` / `fileChunk` / `fileEnd` packets)
 - Received files save to the app's documents `received/` folder and open with a tap
 - Tap-to-record voice notes (60 s cap) sent as audio file transfers, with a play/pause bubble
 
